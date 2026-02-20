@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selenium to Playwright Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 Selenium → Playwright Converter</h1>
+            <button id="settingsBtn" class="btn-settings">⚙️ Settings</button>
+        </header>
+
+        <div class="editor-container">
+            <div class="editor-panel">
+                <div class="panel-header">INPUT (Selenium Java)</div>
+                <div id="inputEditor" class="editor"></div>
+            </div>
+            <div class="editor-panel">
+                <div class="panel-header">OUTPUT (Playwright TypeScript)</div>
+                <div id="outputEditor" class="editor"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="convertBtn" class="btn btn-primary">🔄 Convert</button>
+            <button id="copyBtn" class="btn btn-secondary">📋 Copy</button>
+            <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
+        </div>
+
+        <div class="status-bar">
+            <div id="statusText">Ready</div>
+            <div id="detectionBadges" class="badges"></div>
+        </div>
+
+        <div id="conversionInfo" class="conversion-info" style="display: none;">
+            <div id="confidenceText"></div>
+            <div id="warningsText"></div>
+            <div id="explanationsText"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Settings</h2>
+            
+            <div class="form-group">
+                <label>Groq API Key:</label>
+                <input type="password" id="apiKeyInput" placeholder="Enter your Groq API key">
+                <button id="validateKeyBtn" class="btn btn-small">Validate Key</button>
+                <span id="keyStatus"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Select Model:</label>
+                <select id="modelSelect">
+                    <option value="llama-3.3-70b-versatile">Llama 3.3 70B Versatile</option>
+                </select>
+            </div>
+
+            <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
